@@ -21,8 +21,9 @@ public class Category {
     private String name ;
     @Column(nullable = false,length = 255)
     private String icon ;
-
-
+    @ManyToOne
+    @JoinColumn(name = "parent_id")
+   private Category parentCategory;
 
 
     @OneToMany(mappedBy = "category")
